@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-brand-ink font-sans;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: #5a2be6;
+  color: #fff;
+}
+
+/* Text reveal — lines start hidden, GSAP animates them in */
+.reveal-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.reveal-word > span {
+  display: inline-block;
+  transform: translateY(110%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-word > span {
+    transform: none;
+  }
+}
+
+/* Hide scrollbar on the mobile section tab bar while keeping it scrollable */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* CarQure promise icon animations */
+@keyframes icon-drive {
+  0% {
+    transform: translateX(-160%);
+  }
+  100% {
+    transform: translateX(160%);
+  }
+}
+@keyframes icon-drive-rtl {
+  0% {
+    transform: translateX(160%) scaleX(-1);
+  }
+  100% {
+    transform: translateX(-160%) scaleX(-1);
+  }
+}
+@keyframes icon-heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.25);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.18);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+@keyframes icon-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  20% {
+    transform: translateX(-4px) rotate(-8deg);
+  }
+  40% {
+    transform: translateX(4px) rotate(8deg);
+  }
+  60% {
+    transform: translateX(-3px) rotate(-5deg);
+  }
+  80% {
+    transform: translateX(3px) rotate(5deg);
+  }
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+@keyframes icon-tilt {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.icon-drive {
+  animation: icon-drive 3s linear infinite;
+}
+.icon-drive-rtl {
+  animation: icon-drive-rtl 3s linear infinite;
+}
+.icon-heartbeat {
+  animation: icon-heartbeat 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+.icon-shake {
+  animation: icon-shake 2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.icon-tilt {
+  animation: icon-tilt 2.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-drive,
+  .icon-drive-rtl,
+  .icon-heartbeat,
+  .icon-shake,
+  .icon-tilt {
+    animation: none;
+  }
+}
+
+/* Checkmark badges that "tick" themselves on a loop, staggered via
+   animation-delay set inline per badge (see CheckBadge.tsx). */
+.check-badge-path {
+  stroke-dasharray: 15;
+  stroke-dashoffset: 15;
+  animation: check-draw 3.2s ease-in-out infinite;
+}
+
+@keyframes check-draw {
+  0% {
+    stroke-dashoffset: 15;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  30%,
+  75% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  95%,
+  100% {
+    stroke-dashoffset: 15;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check-badge-path {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
